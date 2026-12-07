@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <DesperateAlliance.DesperateAlliancePairDef>
+    <defName>DA_Wolfein</defName>
+    <label>Wolfein desperate alliance</label>
+    <factionDefA>Wolfein_Faction_MegaCorp</factionDefA>
+    <factionDefB>Wolfein_Faction_Rebel</factionDefB>
+    <bitterFeud>true</bitterFeud>
+  </DesperateAlliance.DesperateAlliancePairDef>
+
+  <DesperateAlliance.DesperateAlliancePairDef>
+    <defName>DA_Kiiro</defName>
+    <label>Kiiro desperate alliance</label>
+    <factionDefA>Kiiro_Faction</factionDefA>
+    <factionDefB>Kiiro_Faction_hostile</factionDefB>
+  </DesperateAlliance.DesperateAlliancePairDef>
+
+  <DesperateAlliance.DesperateAlliancePairDef>
+    <defName>DA_Dragonian</defName>
+    <label>Dragonian desperate alliance</label>
+    <factionDefA>Dragonian_NPC</factionDefA>
+    <factionDefB>Unfrindly_Dragonian</factionDefB>
+  </DesperateAlliance.DesperateAlliancePairDef>
+
+  <DesperateAlliance.DesperateAlliancePairDef>
+    <defName>DA_Ratkin</defName>
+    <label>Ratkin desperate alliance</label>
+    <factionDefA>Rakinia</factionDefA>
+    <factionDefB>Rakinia_Warlord</factionDefB>
+    <useNativeAlliance>false</useNativeAlliance>
+    <suspendWarBlock>true</suspendWarBlock>
+    <bitterFeud>true</bitterFeud>
+  </DesperateAlliance.DesperateAlliancePairDef>
+
+</Defs>

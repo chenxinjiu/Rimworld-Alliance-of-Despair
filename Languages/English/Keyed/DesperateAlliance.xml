@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DA_Setting_Enabled>Enable Desperate Alliance</DA_Setting_Enabled>
+  <DA_Setting_EnabledDesc>When disabled, no new desperate alliances are formed or dissolved. Existing alliances stay as they are.</DA_Setting_EnabledDesc>
+  <DA_Setting_Letters>Show alliance letters</DA_Setting_Letters>
+  <DA_Setting_LettersDesc>Show a letter when an alliance forms or dissolves.</DA_Setting_LettersDesc>
+  <DA_Setting_IgnoreCivilWar>Debug: ignore civil-war check</DA_Setting_IgnoreCivilWar>
+  <DA_Setting_IgnoreCivilWarDesc>Developer testing only. When enabled, losing 25% of settlements triggers an alliance even while the pair is fighting each other. Turn off for normal play.</DA_Setting_IgnoreCivilWarDesc>
+
+  <DA_LetterFormedLabel>Desperate Alliance: {0} and {1}</DA_LetterFormedLabel>
+  <DA_LetterFormedText>{0} and {1} have come under a fierce external assault, losing a large share of their settlements in a short time. Facing a common threat, the two factions have put aside their differences and formed a desperate alliance to stand together.</DA_LetterFormedText>
+  <DA_LetterFormedTextFeud>{0} and {1} are old blood enemies, but they have come under a fierce external assault and lost a large share of their settlements in a short time. Facing a common threat, they have set aside their old hatred and formed a desperate alliance to stand together.</DA_LetterFormedTextFeud>
+  <DA_LetterEndedLabel>Desperate Alliance dissolved: {0} and {1}</DA_LetterEndedLabel>
+  <DA_LetterEndedText>The crisis has passed. The alliance between {0} and {1} is dissolved, and the two factions return to hostility.</DA_LetterEndedText>
+  <DA_LetterEndedTextFeud>The crisis has passed. The alliance between {0} and {1} is dissolved, old hatreds flare again, and the two factions return to hostility.</DA_LetterEndedTextFeud>
+
+</LanguageData>
