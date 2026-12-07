@@ -2,6 +2,10 @@
 
 为 [RimPacts](https://steamcommunity.com/sharedfiles/filedetails/?id=3762723122) 增加「绝望同盟」机制：两个原本敌对的派系，在遭到外部闪击、短期内失去大量定居点时，暂时放下仇恨、结成同盟共同抵抗；危机解除后同盟解散，恢复敌对。
 
+## AI 声明
+
+本 Mod 的代码与文本由 AI 辅助生成，经人工测试与调整。
+
 ## 功能
 
 - 触发：任意一方在 **30 天（游戏内半年）** 内损失 **至少 25%** 的定居点（向下取整，最低 1 个）。
@@ -86,3 +90,5 @@ dotnet build Source/DesperateAlliance.csproj -c Release
 ## English
 
 Adds a "Desperate Alliance" mechanic to RimPacts. When one of two hostile factions loses at least 25% of its settlements (rounded down, minimum 1) within 30 in-game days due to an external war, they stop fighting and form an alliance, clearing the active war state. The alliance dissolves when the crisis passes. Purely internal wars do not trigger it. Requires RimPacts and RimWorld 1.7.
+
+This mod was developed with AI assistance (code and text), then tested and adjusted by a human.
