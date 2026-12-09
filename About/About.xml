@@ -16,7 +16,7 @@
   <loadAfter>
     <li>wowgag.RimPacts</li>
   </loadAfter>
-  <description>【AI 声明】本 Mod 的代码与文本由 AI 辅助生成，经人工测试与调整。
+  <description>封面图为 AI 生成图像。
 
 为 RimPacts 增加「绝望同盟」：两个原本敌对的派系，当一方在 30 天（游戏内半年）内损失至少 25% 的定居点，且正遭到第三方或玩家进攻时，自动停战结盟，清除双方进行中的战争状态（不影响历史记录），共同对抗威胁；危机解除后同盟解散，恢复敌对。只有配对双方之间的内战、没有外部战争时不会触发。
 
@@ -32,7 +32,11 @@
 仅作用于 NPC 派系之间，玩家不会加入同盟。
 需要 RimPacts（wowgag.RimPacts）。
 
+灵感来源：哔哩哔哩《【环世界/地鼠大冒险】停止内战！一致对外？》
+https://b23.tv/vfmE51U
+
 Adds "Desperate Alliance" for RimPacts: when one of two hostile factions loses at least 25% of its settlements within 30 in-game days while at war with a third party or the player, they stop fighting, clear their active war state (war history is kept), and stand together against the threat. The alliance dissolves when the crisis passes. A war fought only between the pair does not trigger it. Applies to NPC factions only; the player never joins. Requires RimPacts.
 
-AI Notice: This mod's code and text were produced with AI assistance, then tested and adjusted by a human.</description>
+Cover art is AI-generated.
+Inspired by the Bilibili video "【环世界/地鼠大冒险】停止内战！一致对外？": https://b23.tv/vfmE51U</description>
 </ModMetaData>
