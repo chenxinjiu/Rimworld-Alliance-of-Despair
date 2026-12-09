@@ -32,7 +32,7 @@
 仅作用于 NPC 派系之间，玩家不会加入同盟。
 需要 RimPacts（wowgag.RimPacts）。
 
-Adds "Desperate Alliance" for RimPacts: when one of two hostile factions loses at least 25% of its settlements within 30 in-game days while at war with a third party or the player, they stop fighting, clear the active war state, and stand together against the threat. The alliance dissolves when the crisis passes. A war fought only between the pair does not trigger it. Requires RimPacts.
+Adds "Desperate Alliance" for RimPacts: when one of two hostile factions loses at least 25% of its settlements within 30 in-game days while at war with a third party or the player, they stop fighting, clear their active war state (war history is kept), and stand together against the threat. The alliance dissolves when the crisis passes. A war fought only between the pair does not trigger it. Applies to NPC factions only; the player never joins. Requires RimPacts.
 
 AI Notice: This mod's code and text were produced with AI assistance, then tested and adjusted by a human.</description>
 </ModMetaData>
