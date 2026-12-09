@@ -9,6 +9,7 @@
 ## 功能
 
 - 触发：任意一方在 **30 天（游戏内半年）** 内损失 **至少 25%** 的定居点（向下取整，最低 1 个），且该方正在与第三方或玩家交战。
+- 范围：仅 NPC 派系之间，玩家不会加入同盟。
 - 内战豁免：只与配对中的另一方交战、没有第三方/玩家战争时，单纯内战失地不触发。
 - 玩家侵略：玩家直接进攻并使 NPC 失地达到阈值，也可作为外部战争触发。
 - 结盟：优先调用 RimPacts 原生 NPC 同盟（善意 100、AllyOf），并通过 RimPacts 的结束战争流程清除双方当前战争；若一方已有其他原生盟友，则不强行覆盖，改用临时停火。
@@ -26,7 +27,7 @@
 | 龙娘 | 龙之谷 | 恶龙咆哮 |
 | 鼠族 | 鼠之王国（圣花帝国） | 塔乌克罗斯军团（入侵者军团） |
 
-派系名称会因整合包/汉化而不同，实际以 defName 为准，见 `Defs/DesperateAlliancePairs.xml`。
+派系名称在游戏中随机生成，也会因整合包/汉化而不同；上表仅表示配对的派系身份，实际以 defName 为准，见 `Defs/DesperateAlliancePairs.xml`。
 
 ## 依赖
 
@@ -97,6 +98,6 @@ dotnet build Source/DesperateAlliance.csproj -c Release -p:RimWorldDir="D:\Steam
 
 ## English
 
-Adds a "Desperate Alliance" mechanic to RimPacts. When one of two hostile factions loses at least 25% of its settlements (rounded down, minimum 1) within 30 in-game days due to an external war, they stop fighting and form an alliance, clearing the active war state. The alliance dissolves when the crisis passes. Purely internal wars do not trigger it. Requires RimPacts and RimWorld 1.7.
+Adds a "Desperate Alliance" mechanic to RimPacts. When one of two hostile factions loses at least 25% of its settlements (rounded down, minimum 1) within 30 in-game days while at war with a third party or the player, they stop fighting and form an alliance, clearing their active war state (war history is kept). The alliance dissolves when the crisis passes. Purely internal wars do not trigger it. It applies to NPC factions only; the player never joins an alliance. Requires RimPacts and RimWorld 1.7.
 
 This mod was developed with AI assistance (code and text), then tested and adjusted by a human.
