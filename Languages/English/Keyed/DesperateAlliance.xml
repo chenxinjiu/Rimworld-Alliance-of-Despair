@@ -6,7 +6,7 @@
   <DA_Setting_Letters>Show alliance letters</DA_Setting_Letters>
   <DA_Setting_LettersDesc>Show a letter when an alliance forms or dissolves.</DA_Setting_LettersDesc>
   <DA_Setting_IgnoreCivilWar>Debug: ignore civil-war check</DA_Setting_IgnoreCivilWar>
-  <DA_Setting_IgnoreCivilWarDesc>Developer testing only. When enabled, losing 25% of settlements triggers an alliance even while the pair is fighting each other. Turn off for normal play.</DA_Setting_IgnoreCivilWarDesc>
+  <DA_Setting_IgnoreCivilWarDesc>Developer testing only. When enabled, the external-war requirement is bypassed and 25% settlement loss alone can trigger an alliance. Turn off for normal play.</DA_Setting_IgnoreCivilWarDesc>
 
   <DA_LetterFormedLabel>Desperate Alliance: {0} and {1}</DA_LetterFormedLabel>
   <DA_LetterFormedText>{0} and {1} have come under a fierce external assault, losing a large share of their settlements in a short time. Facing a common threat, the two factions have put aside their differences and formed a desperate alliance to stand together.</DA_LetterFormedText>

@@ -25,6 +25,7 @@ namespace DesperateAlliance
         public int cooldownUntilTick;
         public bool nativeAlly;
         public int lastNativeRetryTick;
+        public bool ending;
 
         public void ExposeData()
         {
@@ -35,6 +36,7 @@ namespace DesperateAlliance
             Scribe_Values.Look(ref cooldownUntilTick, "cooldownUntilTick", 0);
             Scribe_Values.Look(ref nativeAlly, "nativeAlly", false);
             Scribe_Values.Look(ref lastNativeRetryTick, "lastNativeRetryTick", 0);
+            Scribe_Values.Look(ref ending, "ending", false);
         }
     }
 }

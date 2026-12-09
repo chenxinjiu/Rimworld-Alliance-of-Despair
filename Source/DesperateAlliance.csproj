@@ -11,7 +11,7 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
-    <RimWorldDir>E:\steam\steamapps\common\RimWorld</RimWorldDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">E:\steam\steamapps\common\RimWorld</RimWorldDir>
   </PropertyGroup>
 
   <ItemGroup>

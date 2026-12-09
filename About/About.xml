@@ -18,7 +18,7 @@
   </loadAfter>
   <description>【AI 声明】本 Mod 的代码与文本由 AI 辅助生成，经人工测试与调整。
 
-为 RimPacts 增加「绝望同盟」：两个原本敌对的派系，当一方在 30 天（游戏内半年）内因外部战争损失至少 25% 的定居点时，自动停战结盟，清除双方的当前战争状态，共同对抗威胁；危机解除后同盟解散，恢复敌对。纯内战造成的失地不会触发。
+为 RimPacts 增加「绝望同盟」：两个原本敌对的派系，当一方在 30 天（游戏内半年）内损失至少 25% 的定居点，且正遭到第三方或玩家进攻时，自动停战结盟，清除双方的当前战争状态，共同对抗威胁；危机解除后同盟解散，恢复敌对。只有配对双方之间的内战、没有外部战争时不会触发。
 
 支持四对派系：
 - 沃芬军工巨企 ↔ 沃芬抵抗军
@@ -29,7 +29,7 @@
 鼠族的强制内战会在同盟期间暂停。结盟与解散会以信件通知，可在模组设置中关闭功能或关闭信件。
 需要 RimPacts（wowgag.RimPacts）。
 
-Adds "Desperate Alliance" for RimPacts: when one of two hostile factions loses at least 25% of its settlements within 30 in-game days due to an external war, they stop fighting, clear the active war state, and stand together against the threat. The alliance dissolves when the crisis passes. Purely internal wars do not trigger it. Requires RimPacts.
+Adds "Desperate Alliance" for RimPacts: when one of two hostile factions loses at least 25% of its settlements within 30 in-game days while at war with a third party or the player, they stop fighting, clear the active war state, and stand together against the threat. The alliance dissolves when the crisis passes. A war fought only between the pair does not trigger it. Requires RimPacts.
 
 AI Notice: This mod's code and text were produced with AI assistance, then tested and adjusted by a human.</description>
 </ModMetaData>

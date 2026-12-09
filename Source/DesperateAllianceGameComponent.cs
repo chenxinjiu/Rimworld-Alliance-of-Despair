@@ -72,7 +72,7 @@ namespace DesperateAlliance
             for (int i = 0; i < records.Count; i++)
             {
                 AllianceRecord record = records[i];
-                if (record == null || !record.active)
+                if (record == null || !record.active || record.ending)
                 {
                     continue;
                 }
@@ -88,18 +88,21 @@ namespace DesperateAlliance
                 {
                     continue;
                 }
+                int now = Find.TickManager.TicksGame;
                 bool restored = RimPactsBridge.SetTruce(TagOf(record.pairDefName), a, b);
+                if (pairDef.suspendWarBlock)
+                {
+                    restored |= RimPactsBridge.EnsureRatkinTruce(a, b, now);
+                    ForceAlly(a, b);
+                }
+                RimPactsBridge.RemoveWarBetween(a, b);
                 if (pairDef.useNativeAlliance)
                 {
                     bool native = RimPactsBridge.EnsureNativeAlliance(a, b);
-                    if (native)
+                    record.nativeAlly = native || RimPactsBridge.HasNativeAlliance(a, b);
+                    if (record.nativeAlly)
                     {
-                        record.nativeAlly = true;
-                        record.lastNativeRetryTick = Find.TickManager.TicksGame;
-                    }
-                    else if (record.nativeAlly)
-                    {
-                        restored = false;
+                        record.lastNativeRetryTick = now;
                     }
                 }
                 if (restored)
@@ -191,19 +194,33 @@ namespace DesperateAlliance
                 bool exceededB = lossB >= thresholdB;
                 bool ignoreCivilWar = DesperateAllianceMod.Settings != null
                                       && DesperateAllianceMod.Settings.ignoreCivilWarCheck;
+                // 存续判定只看 RimPacts 活跃战争：结盟后战争账簿已清除，
+                // 即使原版关系仍是 Hostile（仅临时停火），也不会立刻开始解散计时。
                 bool mutualWar = !ignoreCivilWar && RimPactsBridge.HasWar(a, b);
-                bool externalWarA = exceededA && mutualWar && RimPactsBridge.HasExternalWar(a, b);
-                bool externalWarB = exceededB && mutualWar && RimPactsBridge.HasExternalWar(b, a);
-                bool crisisA = exceededA && (!mutualWar || externalWarA);
-                bool crisisB = exceededB && (!mutualWar || externalWarB);
+                bool playerWarA = RimPactsBridge.IsPlayerAtWar(a);
+                bool playerWarB = RimPactsBridge.IsPlayerAtWar(b);
+                bool externalWarA = RimPactsBridge.HasExternalWar(a, b) || playerWarA;
+                bool externalWarB = RimPactsBridge.HasExternalWar(b, a) || playerWarB;
+                // 新同盟必须有外部战争（或测试开关）；同盟存续期间则保留原危机窗口：
+                // 双方已停战时，只要 30 天失地峰值仍越线，就继续维持同盟。
+                bool canTriggerA = exceededA && (ignoreCivilWar || externalWarA);
+                bool canTriggerB = exceededB && (ignoreCivilWar || externalWarB);
+                bool crisisA = exceededA && (ignoreCivilWar || !mutualWar || externalWarA);
+                bool crisisB = exceededB && (ignoreCivilWar || !mutualWar || externalWarB);
 
                 AllianceRecord record = FindRecord(pairDef.defName);
                 LogStateIfChanged(pairDef, record, a, b, settlementsA, settlementsB,
                     maxA, maxB, lossA, lossB, thresholdA, thresholdB,
-                    mutualWar, crisisA, crisisB);
+                    mutualWar, externalWarA, externalWarB, crisisA, crisisB);
                 if (record != null && record.active)
                 {
                     if (a.defeated || b.defeated)
+                    {
+                        EndAlliance(pairDef, record, a, b, now, false);
+                        continue;
+                    }
+
+                    if (record.ending)
                     {
                         EndAlliance(pairDef, record, a, b, now, false);
                         continue;
@@ -219,14 +236,18 @@ namespace DesperateAlliance
                     }
                     RimPactsBridge.RemoveWarBetween(a, b);
 
-                    if (record.nativeAlly && pairDef.useNativeAlliance
-                        && now - record.lastNativeRetryTick >= GenDate.TicksPerDay
-                        && !RimPactsBridge.HasNativeAlliance(a, b))
+                    if (pairDef.useNativeAlliance
+                        && !RimPactsBridge.HasNativeAlliance(a, b)
+                        && now - record.lastNativeRetryTick >= GenDate.TicksPerDay)
                     {
                         record.lastNativeRetryTick = now;
                         bool reasserted = RimPactsBridge.EnsureNativeAlliance(a, b);
-                        Log.Message("[DesperateAlliance] native alliance re-assert for "
-                            + pairDef.defName + " => " + reasserted);
+                        record.nativeAlly = reasserted || RimPactsBridge.HasNativeAlliance(a, b);
+                        if (reasserted)
+                        {
+                            Log.Message("[DesperateAlliance] native alliance re-assert for "
+                                + pairDef.defName + " => " + reasserted);
+                        }
                     }
 
                     bool recovered = !crisisA && !crisisB
@@ -262,7 +283,7 @@ namespace DesperateAlliance
                     continue;
                 }
 
-                if (!crisisA && !crisisB)
+                if (!canTriggerA && !canTriggerB)
                 {
                     continue;
                 }
@@ -285,12 +306,19 @@ namespace DesperateAlliance
                 native = RimPactsBridge.EnsureNativeAlliance(a, b);
             }
             bool truce = RimPactsBridge.SetTruce(TagOf(pairDef.defName), a, b);
-            if (!truce && !native)
+            bool ratkinTruce = pairDef.suspendWarBlock;
+            if (!truce && !native && !ratkinTruce)
             {
                 Log.WarningOnce(
                     "[DesperateAlliance] no alliance mechanism available for " + pairDef.defName,
                     pairDef.defName.GetHashCode());
                 return;
+            }
+            // 首次原生结盟可能因仍在交战而失败；战争结束后立即重试，之后由维护逻辑每日重试。
+            int warsEnded = RimPactsBridge.RemoveWarBetween(a, b);
+            if (pairDef.useNativeAlliance && !native)
+            {
+                native = RimPactsBridge.EnsureNativeAlliance(a, b);
             }
             if (pairDef.useNativeAlliance && !native)
             {
@@ -299,6 +327,7 @@ namespace DesperateAlliance
                     pairDef.defName.GetHashCode() + 31);
             }
             record.active = true;
+            record.ending = false;
             record.nativeAlly = native;
             record.lastNativeRetryTick = now;
             record.startedTick = now;
@@ -309,10 +338,9 @@ namespace DesperateAlliance
                 RimPactsBridge.EnsureRatkinTruce(a, b, now);
                 ForceAlly(a, b);
             }
-            RimPactsBridge.RemoveWarBetween(a, b);
 
             Log.Message("[DesperateAlliance] formed " + pairDef.defName + ": " + a.Name + " <-> " + b.Name
-                + " (native=" + native + ", truce=" + truce + ")");
+                + " (native=" + native + ", truce=" + truce + ", warsEnded=" + warsEnded + ")");
 
             if (ShowLetters)
             {
@@ -329,27 +357,46 @@ namespace DesperateAlliance
         private void EndAlliance(DesperateAlliancePairDef pairDef, AllianceRecord record,
             Faction a, Faction b, int now, bool sendLetter)
         {
-            record.active = false;
-            record.recoveryStartTick = -1;
-            record.cooldownUntilTick = now + pairDef.cooldownDays * GenDate.TicksPerDay;
-
-            if (record.nativeAlly)
+            record.ending = true;
+            bool available = a != null && b != null && !a.defeated && !b.defeated;
+            bool nativeBroken = true;
+            if (pairDef.useNativeAlliance
+                && (record.nativeAlly || RimPactsBridge.HasNativeAlliance(a, b)))
             {
-                RimPactsBridge.BreakNativeAlliance(a, b);
-                record.nativeAlly = false;
+                nativeBroken = RimPactsBridge.BreakNativeAlliance(a, b);
             }
+            bool ratkinBroken = true;
             if (pairDef.suspendWarBlock)
             {
-                RimPactsBridge.RemoveRatkinTruce(a, b);
+                ratkinBroken = RimPactsBridge.RemoveRatkinTruce(a, b);
             }
             RimPactsBridge.ClearTruce(TagOf(pairDef.defName));
+
+            if (!nativeBroken || !ratkinBroken)
+            {
+                if (available)
+                {
+                    Log.WarningOnce("[DesperateAlliance] alliance cleanup incomplete for "
+                        + pairDef.defName + "; will retry. native=" + nativeBroken
+                        + ", ratkin=" + ratkinBroken,
+                        ("DA_EndRetry_" + pairDef.defName).GetHashCode());
+                    return;
+                }
+                Log.Warning("[DesperateAlliance] alliance cleanup incomplete for defeated/missing pair "
+                    + pairDef.defName + "; closing record.");
+            }
+
             ForceHostile(a, b);
+            record.active = false;
+            record.ending = false;
+            record.nativeAlly = false;
+            record.recoveryStartTick = -1;
+            record.cooldownUntilTick = now + pairDef.cooldownDays * GenDate.TicksPerDay;
 
             Log.Message("[DesperateAlliance] ended " + pairDef.defName + ": "
                 + (a?.Name ?? "?") + " <-> " + (b?.Name ?? "?") + ", letter=" + sendLetter);
 
-            if (sendLetter && ShowLetters
-                && a != null && b != null && !a.defeated && !b.defeated)
+            if (sendLetter && ShowLetters && available)
             {
                 string endedTextKey = pairDef.bitterFeud
                     ? LetterEndedTextFeudKey
@@ -364,11 +411,12 @@ namespace DesperateAlliance
         private void LogStateIfChanged(DesperateAlliancePairDef pairDef, AllianceRecord record,
             Faction a, Faction b, int settlementsA, int settlementsB,
             int maxA, int maxB, int lossA, int lossB, int thresholdA, int thresholdB,
-            bool mutualWar, bool crisisA, bool crisisB)
+            bool mutualWar, bool externalWarA, bool externalWarB, bool crisisA, bool crisisB)
         {
             string signature = settlementsA + "/" + maxA + "/" + thresholdA
                                + "|" + settlementsB + "/" + maxB + "/" + thresholdB
-                               + "|" + mutualWar + "|" + crisisA + crisisB
+                               + "|" + mutualWar + "|" + externalWarA + externalWarB
+                               + "|" + crisisA + crisisB
                                + "|" + (record != null && record.active);
             if (lastLoggedState.TryGetValue(pairDef.defName, out string previous) && previous == signature)
             {
@@ -383,6 +431,7 @@ namespace DesperateAlliance
                 + " max" + pairDef.lossWindowDays + "d=" + maxB
                 + " loss=" + lossB + " thr=" + thresholdB
                 + " | mutualWar=" + mutualWar
+                + " externalA=" + externalWarA + " externalB=" + externalWarB
                 + " crisisA=" + crisisA + " crisisB=" + crisisB
                 + " | active=" + (record != null && record.active));
         }
@@ -443,8 +492,15 @@ namespace DesperateAlliance
             {
                 return;
             }
+            FactionRelationKind previousKind = relation.kind;
             relation.baseGoodwill = goodwill;
             relation.kind = kind;
+            if (previousKind != kind)
+            {
+                bool sentLetter;
+                a.Notify_RelationKindChanged(b, previousKind, false,
+                    "DesperateAlliance", GlobalTargetInfo.Invalid, out sentLetter);
+            }
         }
 
         private static int CountSettlements(Faction faction)

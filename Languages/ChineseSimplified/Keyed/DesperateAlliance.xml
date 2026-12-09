@@ -6,7 +6,7 @@
   <DA_Setting_Letters>显示同盟信件</DA_Setting_Letters>
   <DA_Setting_LettersDesc>结盟与解散时显示信件通知。</DA_Setting_LettersDesc>
   <DA_Setting_IgnoreCivilWar>测试：忽略内战判定</DA_Setting_IgnoreCivilWar>
-  <DA_Setting_IgnoreCivilWarDesc>开发者测试用。开启后即使双方正在互相交战，失地 25% 也会触发同盟。正常游玩请关闭。</DA_Setting_IgnoreCivilWarDesc>
+  <DA_Setting_IgnoreCivilWarDesc>开发者测试用。开启后不再要求第三方或玩家的外部战争，仅凭失地 25% 即可触发。正常游玩请关闭。</DA_Setting_IgnoreCivilWarDesc>
 
   <DA_LetterFormedLabel>绝望同盟：{0} 与 {1}</DA_LetterFormedLabel>
   <DA_LetterFormedText>{0}与{1}正遭到外部势力的猛烈打击，短时间内失去了大量定居点。面对共同的威胁，双方暂时放下分歧，结成绝望同盟，并肩应对眼前的危机。</DA_LetterFormedText>
